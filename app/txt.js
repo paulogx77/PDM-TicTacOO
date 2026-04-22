@@ -1,0 +1,15 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+var JogoDaVelha_1 = require("./JogoDaVelha");
+var jogo = new JogoDaVelha_1.JogoDaVelha();
+console.log("Iniciando jogo...");
+jogo.jogar(0);
+console.log(jogo.getTabuleiro());
+jogo.jogar(4);
+console.log(jogo.getTabuleiro());
+jogo.jogar(1);
+console.log(jogo.getTabuleiro());
+jogo.jogar(8);
+console.log(jogo.getTabuleiro());
+jogo.jogar(2);
+console.log(jogo.getTabuleiro());
