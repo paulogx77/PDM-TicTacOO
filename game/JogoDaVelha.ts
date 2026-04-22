@@ -17,39 +17,47 @@ export class JogoDaVelha {
   }
 
   jogar(posicao: number) {
-    if (!this.tabuleiro.jogar(posicao, this.jogadorAtual.simbolo)) {
-      console.log("Jogada inválida");
-      return;
-    }
+    // tentativa de jogada
+    const sucesso = this.tabuleiro.jogar(
+      posicao,
+      this.jogadorAtual.simbolo
+    );
 
-    const vencedor = this.tabuleiro.verificarVencedor();
+    if (!sucesso) return;
 
-    if (vencedor) {
-      console.log(`Jogador ${vencedor} venceu!`);
-      return;
-    }
-
-    if (this.tabuleiro.verificarEmpate()) {
-      console.log("Empate!");
-      return;
-    }
+    // verifica fim de jogo
+    if (this.tabuleiro.verificarVencedor()) return;
+    if (this.tabuleiro.verificarEmpate()) return;
 
     this.trocarJogador();
 
+    // CPU joga automaticamente
     if (this.jogadorAtual instanceof CPU) {
       const jogadaCPU = this.jogadorAtual.jogar(this.tabuleiro);
-      this.jogar(jogadaCPU);
+      if (jogadaCPU !== -1) {
+        this.jogar(jogadaCPU);
+      }
     }
   }
 
-  trocarJogador() {
+  private trocarJogador() {
     this.jogadorAtual =
       this.jogadorAtual === this.jogador1
         ? this.jogador2
         : this.jogador1;
   }
 
-  getTabuleiro() {
-    return this.tabuleiro.getCasas();
+  getEstado() {
+    return {
+      tabuleiro: this.tabuleiro.getCasas(),
+      jogadorAtual: this.jogadorAtual.simbolo,
+      vencedor: this.tabuleiro.verificarVencedor(),
+      empate: this.tabuleiro.verificarEmpate(),
+    };
+  }
+
+  resetar() {
+    this.tabuleiro.resetar();
+    this.jogadorAtual = this.jogador1;
   }
 }
